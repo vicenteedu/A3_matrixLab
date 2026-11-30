@@ -9,12 +9,12 @@
 Um laboratório interativo de Matemática Computacional Aplicada.<br>
 Matrizes na prática, com resolução passo a passo.
 
-![Versão](https://img.shields.io/badge/vers%C3%A3o-0.1.2--alpha-8b7cf8?style=flat-square)
+![Versão](https://img.shields.io/badge/vers%C3%A3o-final-8b7cf8?style=flat-square)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)
 ![Flask](https://img.shields.io/badge/Flask-3.1.2-252a3b?style=flat-square&logo=flask&logoColor=white)
-![Status](https://img.shields.io/badge/entrega-fase%201%20de%205-7386ff?style=flat-square)
+![Status](https://img.shields.io/badge/entrega-acad%C3%AAmica-7386ff?style=flat-square)
 
-[Começar](#executar-localmente) · [Funcionalidades](#o-que-já-funciona) · [Arquitetura](docs/ARCHITECTURE.md)
+[Começar](#executar-localmente) · [Funcionalidades](#funcionalidades) · [Arquitetura](#arquitetura)
 
 </div>
 
@@ -24,34 +24,38 @@ O MatrixLab é um projeto acadêmico da disciplina de **Matemática Computaciona
 
 A aplicação combina **Python e Flask** no backend com **HTML, CSS, JavaScript e SVG** no frontend. Os algoritmos matemáticos foram implementados manualmente em Python, sem NumPy ou bibliotecas que resolvam os cálculos.
 
-> **Versão atual · v0.1.2-alpha — laboratório de matrizes**
+> **Versão final da entrega acadêmica**
 >
-> Os sete cálculos estão em `matrixlab/domain/matrizes.py`, com visualizações disponíveis no editor.
+> O laboratório reúne sete operações matriciais, resolução animada e um guia de estudo.
 
-**Vai programar as resoluções? Comece pelo [guia de implementação das matrizes](docs/IMPLEMENTAR_MATRIZES.md).** Ele explica os argumentos, os retornos e os testes.
-
-### Uma interface mais simples
-
-A interface abre no editor e tem duas abas, **Matrizes** e **Guia**. As animações respeitam a preferência por movimento reduzido.
-
-## O que já funciona
+## Funcionalidades
 
 - **Interface responsiva:** tema escuro, duas abas no topo, animações suaves, estados de foco e navegação por teclado.
 - **Editores A e B:** matrizes de 1×1 a 8×8, dimensões independentes, valores editáveis e restauração dos exemplos. B aparece apenas nas operações que precisam dela.
-- **Operações implementadas:** adição, subtração, multiplicação, transposta, determinante de ordem 1 a 8, identidade e matriz nula.
-- **Resultado e passos:** apresentação de matriz ou número, resolução opcional, carregamento, mensagens de erro e cancelamento de respostas antigas após uma edição.
-- **Rascunho local:** A, B e a operação são salvas no navegador. O rascunho antigo da matriz A é preservado na migração.
-- **Guia de matrizes:** exemplos das operações e respostas para dúvidas frequentes.
-- **Base Flask:** API JSON, indicador de conexão, tratamento de falhas e página 404.
-- **Testes Python:** cobertura da estrutura, dos endpoints e das operações matriciais.
+- **Resultado e passos:** apresentação de matriz ou número, explicações textuais, indicação de carregamento e mensagens de erro. Alterar os dados ou a operação limpa o resultado e cancela a requisição anterior.
+- **Rascunho local:** A, B, a operação e as dimensões dos geradores são salvos no navegador.
+- **Guia de matrizes:** tópicos expansíveis com exemplos resolvidos e dúvidas sobre dimensões, ordem da multiplicação, transposta, inversa, determinante e matrizes especiais.
 
-Os recursos da aplicação são locais: sem CDN, fontes remotas ou serviços externos obrigatórios durante o uso. Não é necessário instalar Node.js. Os badges acima são apenas elementos do README no GitHub.
+### Operações disponíveis
 
-Para reproduzir um cálculo, selecione a operação, clique em **Calcular** e abra **Visualizar resolução**. A transposta mostra a transferência de cada célula. O determinante mostra o método usado conforme a ordem da matriz. A identidade e a nula mostram o preenchimento célula por célula. Os controles permitem acompanhar, pausar ou rever cada etapa produzida pelo Python.
+- **Adição e subtração:** combinam células correspondentes de matrizes com as mesmas dimensões.
+- **Multiplicação:** combina linhas de A com colunas de B. O número de colunas de A deve ser igual ao número de linhas de B.
+- **Transposta:** troca linhas por colunas. A visualização acompanha a transferência de cada elemento.
+- **Determinante:** aceita matrizes quadradas de ordem 1 a 8. Usa o elemento único em 1 × 1, a diferença dos produtos das diagonais em 2 × 2, a regra de Sarrus em 3 × 3 e eliminação de Gauss com pivoteamento parcial de 4 × 4 a 8 × 8.
+- **Identidade:** gera uma matriz quadrada com 1 na diagonal principal e 0 nas demais posições.
+- **Matriz nula:** gera uma matriz quadrada ou retangular preenchida com zeros.
+
+### Como acompanhar a resolução
+
+Selecione a operação, informe os valores ou as dimensões e clique em **Calcular**. Em **Visualizar resolução**, é possível reproduzir, pausar, avançar, voltar, reiniciar e ajustar a velocidade. A identidade e a nula são preenchidas célula por célula. As animações respeitam a preferência por movimento reduzido do sistema.
+
+Para a apresentação, experimente o determinante da matriz com linhas `[2, 1]` e `[3, 4]`. O resultado é **5**, e a resolução destaca os dois produtos antes da subtração. Depois, gere uma identidade de ordem 3 para mostrar como a diagonal é preenchida.
 
 ## Executar localmente
 
 **Pré-requisitos:** Python 3.10 ou superior com `pip`, Git para clonar e um navegador moderno. A instalação inicial das dependências precisa de internet; depois disso, a aplicação funciona localmente.
+
+O Flask serve os recursos da interface no mesmo endereço. Node.js é usado apenas para executar os testes dos controles de reprodução.
 
 ### 1. Obtenha o projeto
 
@@ -119,12 +123,20 @@ Execute os testes a partir da raiz do repositório:
 .venv/bin/python -m unittest discover -s tests -v
 ```
 
-Os testes Python cobrem a aplicação, a API, as operações matriciais e os dados das visualizações.
+Os testes Python cobrem as rotas, a validação da API, os cálculos e os dados das visualizações. Para verificar os controles de reprodução, execute também:
 
-A interface também foi verificada em Chrome com automação de navegador: navegação, persistência, validações do editor, teclado, recuperação de falha da API e cinco larguras de tela. Consulte o [registro de validação](docs/VALIDATION.md) para os cenários e limites dessa verificação.
+```bash
+node tests/playback.test.mjs
+```
 
+O [registro de validação](docs/VALIDATION.md) inclui um checklist para conferir a navegação, as animações e o Guia no navegador.
 
-## Organização do código
+## Arquitetura
+
+1. **Navegador.** `matrix-editor.js` coleta a operação e seus argumentos e envia o pedido à API.
+2. **HTTP.** `api/matrices.py` recebe o JSON, chama o serviço e converte falhas em respostas com código e mensagem.
+3. **Domínio.** `matrix_service.py` valida as dimensões e os valores, chama a função em `matrizes.py` e valida o retorno. Para identidade e nula, deriva as etapas da matriz produzida. Para determinantes, `determinant_visualization.py` reconstrói as etapas no Python e só as anexa quando o resultado coincide com o da função de cálculo.
+4. **Apresentação.** O editor exibe o resultado e os passos. `resolution-view.js` desenha as etapas fornecidas pela API, e `playback.js` controla a posição e o tempo da reprodução.
 
 ```text
 A3_matrixLab/
@@ -140,33 +152,35 @@ A3_matrixLab/
 │   │   └── matrices.py        # Recebe JSON e devolve resultado/erro
 │   ├── domain/
 │   │   ├── matrix_service.py   # Validação e ligação com as funções
-│   │   └── matrizes.py         # IMPLEMENTEM AS RESOLUÇÕES AQUI
+│   │   ├── matrizes.py         # Implementação das sete operações
+│   │   └── determinant_visualization.py # Etapas para animar determinantes
 │   ├── templates/             # Páginas HTML
 │   └── static/
 │       ├── css/app.css         # Design system e responsividade
-│       ├── js/                 # Navegação, editor e visualização SVG
+│       ├── js/
+│       │   ├── app.js          # Navegação e indicador do servidor
+│       │   ├── icons.js        # Ícones da interface
+│       │   ├── matrix-editor.js   # Editor, API e rascunho local
+│       │   ├── resolution-view.js # Apresentação das etapas
+│       │   └── playback.js        # Controles de reprodução
 │       └── favicon.svg
 ├── tests/                     # Base, API e aceitação das resoluções
 └── docs/
     ├── IMPLEMENTAR_MATRIZES.md # Guia para os estudantes
-    ├── ARCHITECTURE.md         # Decisões, contratos e plano técnico
-    ├── VALIDATION.md           # Evidências e checklist de validação
-    └── images/                # Capturas usadas neste README
+    ├── ARCHITECTURE.md         # Detalhes técnicos da arquitetura
+    └── VALIDATION.md           # Registro e checklist de validação
 ```
-
-**Separação de responsabilidades:** Flask cuida do HTTP; o domínio Python concentrará os cálculos; JavaScript apresenta os dados e controla a interação.
 
 ### API disponível
 
-- `GET /api/health` — informa aplicação, estado e fase atual.
-- `POST /api/matrices/calculate` — recebe `operacao` e seus argumentos, valida e chama `matrizes.py`. Devolve `resultado` e `passos`, ou erro explícito. Funções pendentes retornam HTTP 501.
+- `GET /api/health` informa se o servidor está respondendo. O indicador da interface consulta essa rota na abertura.
+- `POST /api/matrices/calculate` recebe `operacao` e os argumentos em JSON. Use `a` e `b` nas operações binárias, somente `a` para transposta e determinante, `ordem` para identidade e `linhas` e `colunas` para matriz nula.
 
+A resposta de sucesso inclui `operacao`, `resultado` e `passos`. Quando há resolução animada disponível, inclui também `visualizacao` com as etapas. Erros de entrada retornam HTTP 400, pedidos sem JSON retornam 415 e falhas no cálculo retornam 500.
 
-## Observações da versão alpha
+### Onde os dados ficam
 
-- O rascunho pertence ao navegador e à origem usados; não há sincronização entre computadores.
-- Reduzir uma matriz descarta as células fora das novas dimensões.
-- O indicador de servidor é atualizado ao abrir a aplicação e ao tentar novamente um carregamento; não é monitoramento contínuo.
+O rascunho fica no `localStorage` do navegador, na chave `matrixlab.matrices.v2`. Cada cálculo envia os valores necessários ao Flask, que os processa em memória. O projeto não usa banco de dados. Ao reduzir uma matriz, as células fora das novas dimensões são descartadas.
 
 ## Referências
 
