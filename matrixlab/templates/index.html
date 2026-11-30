@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Um jeito simples de explorar matrizes e grafos. Seu laboratório de matemática, direto ao ponto.">
+  <meta name="description" content="Um jeito simples de explorar matrizes passo a passo. Seu laboratório de matemática, direto ao ponto.">
   <meta name="theme-color" content="#0b1020">
   <title>Matrizes · MatrixLab</title>
   <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
@@ -16,7 +16,6 @@
     <a class="brand" href="#matrices" aria-label="MatrixLab, matrizes"><img src="{{ url_for('static', filename='favicon.svg') }}" width="30" height="30" alt="">Matrix<span>Lab</span></a>
     <nav class="navigation" aria-label="Navegação principal">
       <a class="nav-link active" href="#matrices" aria-current="page"><span data-icon="matrix"></span>Matrizes</a>
-      <a class="nav-link" href="#graphs"><span data-icon="graph"></span>Grafos</a>
       <a class="nav-link" href="#guide"><span data-icon="book"></span>Guia</a>
     </nav>
   </header>
@@ -46,26 +45,60 @@
       <section id="matrix-result" class="panel result-panel" aria-labelledby="result-title" aria-busy="false"><div class="panel-heading"><h2 id="result-title">Resultado</h2><span id="result-state" class="caption">Aguardando</span></div><p id="result-message" role="status">O resultado aparecerá aqui depois do cálculo.</p><div id="result-values" class="result-values"></div><details id="result-steps" hidden><summary>Explorar resolução passo a passo</summary><ol id="steps-list"></ol></details></section>
     </section>
 
-    <section id="view-graphs" class="view" aria-labelledby="graphs-title" hidden>
-      <div class="page-heading"><p class="eyebrow">PONTOS, CONEXÕES E CAMINHOS</p><h1 id="graphs-title">Grafos<span>.</span></h1><p>Explore as conexões e sua representação em uma matriz.</p></div>
-      <div id="graph-error" class="error-banner" role="alert" hidden><span>Não foi possível carregar o exemplo.</span><button id="retry-graph" class="button secondary">Tentar novamente</button></div>
-      <div class="graph-workspace">
-        <article class="panel graph-panel"><div class="panel-heading"><h2>Conexões</h2><span class="caption">4 nós · 5 arestas</span></div><div id="graph-canvas" class="graph-canvas" aria-busy="true"><p>Carregando exemplo…</p></div><p id="node-detail" class="node-detail" role="status">Clique em A, B, C ou D.</p></article>
-        <article class="panel adjacency-panel"><div class="panel-heading"><h2>Adjacência</h2><span class="caption">A ↔ D</span></div><div id="adjacency" class="adjacency-wrap"></div><p class="helper">— sem conexão &nbsp; · &nbsp; 0 na diagonal</p><div class="reference"><span class="caption">ROTA DE REFERÊNCIA</span><div class="reference-route"><strong>A → B → C → D</strong><span class="distance">9 <small>total</small></span></div><p>4 + 2 + 3 = 9. Exemplo do enunciado; Dijkstra ainda não é executado.</p></div></article>
-      </div>
-      <div class="below-panel"><p>Grafo não direcionado · Pesos positivos</p><a class="text-link" href="#guide">Entenda os grafos <span aria-hidden="true">↗</span></a></div>
-      <p class="phase-hint"><span class="small-dot"></span>Exemplo para explorar. Edição e cálculo de rotas chegam em breve.</p>
-    </section>
-
     <section id="view-guide" class="view" aria-labelledby="guide-title" hidden>
-      <div class="page-heading"><p class="eyebrow">UM POUCO DE TEORIA</p><h1 id="guide-title">O essencial<span>.</span></h1><p>Conceitos curtos para você começar.</p></div>
+      <div class="page-heading"><h1 id="guide-title">Guia de matrizes<span>.</span></h1><p>Confira as regras, acompanhe exemplos e tire dúvidas antes de calcular.</p></div>
       <div class="panel guide-panel">
-        <details open><summary><span class="topic-number">01</span>O que é uma matriz?</summary><div class="topic-content"><p>Uma tabela de números organizada em linhas e colunas. Uma matriz 2 × 3 tem duas linhas e três colunas.</p><div class="concept-example"><span class="inline-matrix"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></span><span>2 linhas<br>3 colunas</span></div><a class="text-link" href="#matrices">Experimentar no editor ↗</a></div></details>
-        <details><summary><span class="topic-number">02</span>Como funcionam as operações?</summary><div class="topic-content"><p><strong>Somar e subtrair:</strong> as matrizes precisam ter as mesmas dimensões. A operação acontece entre células da mesma posição.</p><p><strong>Multiplicar:</strong> o número de colunas de A deve ser igual ao número de linhas de B. Se A é m × n e B é n × p, AB é m × p.</p><p><strong>Transpor:</strong> trocar linhas por colunas. Uma matriz m × n se torna n × m. Determinantes são definidos para matrizes quadradas; o MatrixLab aceita ordens de 1 a 8.</p></div></details>
-        <details><summary><span class="topic-number">03</span>Quais propriedades posso usar?</summary><div class="topic-content"><p>Com dimensões iguais, A + B = B + A e (A + B) + C = A + (B + C). A matriz nula da mesma dimensão é o elemento neutro: A + 0 = A.</p><p>Quando os produtos são definidos, (AB)C = A(BC) e A(B + C) = AB + AC. Para A de dimensão m × n, IₘA = A = AIₙ.</p><p>A multiplicação não é comutativa em geral: AB pode ser diferente de BA. Dependendo das dimensões, um dos produtos pode nem existir.</p></div></details>
-        <details><summary><span class="topic-number">04</span>O que é um grafo?</summary><div class="topic-content"><p>Um conjunto de pontos (nós) ligados por conexões (arestas). Cada conexão pode ter um peso, como distância, tempo ou custo.</p><p>A matriz de adjacência registra essas conexões: a linha e a coluna identificam os nós, e a célula guarda o peso. Neste projeto, a diagonal é zero e uma célula vazia indica ausência de conexão. Como o grafo é não direcionado, a matriz é simétrica.</p><a class="text-link" href="#graphs">Ver o exemplo ↗</a></div></details>
-        <details><summary><span class="topic-number">05</span>Como Dijkstra encontra uma rota?</summary><div class="topic-content"><p>Ele começa com distância zero na origem e infinito nos outros nós. Escolhe o nó não visitado com a menor distância conhecida e tenta melhorar as distâncias dos seus vizinhos.</p><p>Os predecessores guardados permitem reconstruir o caminho. O algoritmo exige pesos não negativos; aqui, as arestas terão pesos estritamente positivos. Um destino sem caminho até a origem é inalcançável.</p><p>No exemplo, A → B → C → D soma 4 + 2 + 3 = 9. A execução passo a passo será adicionada em uma próxima versão.</p></div></details>
-        <details><summary><span class="topic-number">06</span>Onde isso é usado?</summary><div class="topic-content"><p>Matrizes organizam dados, representam transformações gráficas e sistemas lineares. Grafos representam rotas, redes de computadores e dependências. Dijkstra minimiza custos acumulados quando os pesos atendem às condições do algoritmo.</p></div></details>
+        <details open>
+          <summary>Como ler e editar uma matriz?</summary>
+          <div class="topic-content">
+            <p>Uma matriz é uma tabela de números. Em <strong>2 × 3</strong>, o primeiro número conta as linhas e o segundo conta as colunas. A posição A[2, 3] indica a segunda linha e a terceira coluna.</p>
+            <div class="concept-example"><span class="inline-matrix" aria-label="Primeira linha: 1, 2, 3. Segunda linha: 4, 5, 6."><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></span><span>A[2, 3] vale 6.</span></div>
+            <p>No editor, escolha a operação, ajuste as dimensões e clique em <strong>Atualizar</strong> para aplicar o tamanho de A ou B. Depois de preencher as células, clique em <strong>Calcular</strong> e abra <strong>Visualizar resolução</strong>.</p>
+            <a class="text-link" href="#matrices">Abrir o editor ↗</a>
+          </div>
+        </details>
+        <details>
+          <summary>Quando posso somar ou subtrair?</summary>
+          <div class="topic-content">
+            <p>A e B precisam ter o mesmo número de linhas e colunas. Combine apenas os valores na mesma posição.</p>
+            <p>Por exemplo, com as linhas [2, −1] e [5, 3], a soma é [7, 2] e a diferença A − B é [−3, −4]. Uma matriz 2 × 3 não pode ser somada a uma 3 × 2, mesmo que ambas tenham seis elementos.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Como funciona a multiplicação?</summary>
+          <div class="topic-content">
+            <p>O número de <strong>colunas de A</strong> deve ser igual ao de <strong>linhas de B</strong>. Cada célula do resultado combina uma linha de A com uma coluna de B.</p>
+            <p>Por exemplo, a linha [2, 3] vezes a coluna com valores 4 e 5 produz 2 × 4 + 3 × 5 = <strong>23</strong>. Uma matriz 2 × 3 vezes uma 3 × 4 produz uma matriz 2 × 4.</p>
+            <p><strong>A ordem importa.</strong> AB e BA podem ser diferentes. No exemplo das dimensões 2 × 3 e 3 × 4, BA nem está definido.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Qual é a diferença entre transposta e inversa?</summary>
+          <div class="topic-content">
+            <p>A transposta <strong>troca linhas por colunas</strong>. Se A tem as linhas [1, 2, 3] e [4, 5, 6], Aᵀ tem as linhas [1, 4], [2, 5] e [3, 6]. Transpor duas vezes recupera A.</p>
+            <p>A inversa é outra operação. Quando existe, satisfaz AA⁻¹ = I. Por exemplo, a transposta de [2] é [2], enquanto sua inversa é [0,5].</p>
+          </div>
+        </details>
+        <details>
+          <summary>O que o determinante me diz?</summary>
+          <div class="topic-content">
+            <p>O determinante é um número associado a uma matriz quadrada. Se det(A) = 0, a matriz é singular e não tem inversa. Se det(A) ≠ 0, ela é invertível.</p>
+            <p>Para a matriz com linhas [2, 1] e [3, 4], o determinante é 2 × 4 − 1 × 3 = <strong>5</strong>.</p>
+            <p>O método depende da ordem. Em 1 × 1, use o único elemento. Em 2 × 2, subtraia os produtos das diagonais. A regra de Sarrus vale para 3 × 3. De 4 × 4 a 8 × 8, o laboratório usa eliminação de Gauss. Cada troca de linhas inverte o sinal do determinante.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Qual é a diferença entre matriz nula e identidade?</summary>
+          <div class="topic-content">
+            <p>A <strong>nula</strong> tem zero em todas as células e pode ser retangular. Somar a nula do mesmo tamanho mantém A.</p>
+            <p>A <strong>identidade</strong> é quadrada, com 1 na diagonal principal e 0 fora dela. Multiplicar pela identidade de tamanho compatível mantém A. Para uma matriz A de tamanho 2 × 3, use I₂ à esquerda ou I₃ à direita.</p>
+            <p>Compare uma nula 2 × 3 e uma identidade de ordem 3 no editor. A animação mostra por que cada posição recebe seu valor.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Onde as matrizes são usadas?</summary>
+          <div class="topic-content"><p>Uma imagem em tons de cinza pode ser representada por uma matriz de intensidades, uma por pixel. Matrizes também organizam coeficientes de sistemas de equações e representam transformações como escala e rotação em gráficos.</p></div>
+        </details>
       </div>
     </section>
     <noscript><p class="error-banner">Ative o JavaScript para usar o editor e navegar pelos módulos.</p></noscript>

@@ -104,6 +104,22 @@ def calculate(data):
     # Ponto de ligação: chama a função de mesmo nome no arquivo de vocês.
     raw = getattr(matrizes, operation)(*arguments)
     normalized = normalize_result(raw, expected_shape)
+    if operation in ("identidade", "nula") and "visualizacao" not in normalized:
+        steps = []
+        for i, row in enumerate(normalized["resultado"]):
+            for j, value in enumerate(row):
+                if operation == "nula":
+                    reason = "Todas as posições de uma matriz nula recebem zero."
+                elif i == j:
+                    reason = "Linha e coluna coincidem. Na diagonal principal, escreva 1."
+                else:
+                    reason = "Fora da diagonal principal da identidade, escreva 0."
+                steps.append({
+                    "linha": i, "coluna": j, "valor": value,
+                    "expressao": f"C[{i + 1}, {j + 1}] = {value}",
+                    "explicacao": reason,
+                })
+        normalized["visualizacao"] = {"versao": 1, "tipo": operation, "etapas": steps}
     if operation == "determinante" and "visualizacao" not in normalized:
         visualization = visualizar_determinante(arguments[0], normalized["resultado"])
         if visualization is not None:

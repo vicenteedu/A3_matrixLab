@@ -55,14 +55,16 @@ function highlight(cell, className = 'resolution-active') {
 function renderMatrixOperation(matrices, data, result, animate, view) {
   const transpose = data.tipo === 'transpor';
   const multiply = data.tipo === 'multiplicar';
+  const generator = data.tipo === 'identidade' || data.tipo === 'nula';
   matrices.classList.toggle('resolution-unary', transpose);
-  const a = matrixGrid(matrices, 'A · matriz original', data.a);
+  matrices.classList.toggle('resolution-determinant', generator);
+  const a = generator ? null : matrixGrid(matrices, 'A · matriz original', data.a);
   if (transpose) {
     const arrow = el('span', '→', 'resolution-arrow');
     arrow.setAttribute('aria-hidden', 'true');
     matrices.append(arrow);
   }
-  const b = transpose ? null : matrixGrid(matrices, 'B · segunda matriz', data.b);
+  const b = transpose || generator ? null : matrixGrid(matrices, 'B · segunda matriz', data.b);
   const c = matrixGrid(matrices, transpose ? 'Aᵀ · matriz transposta' : 'C · resultado em construção', result, {blank: true});
   return (index, moving) => {
     for (const grid of [a, b, c].filter(Boolean)) clearHighlights(grid);
@@ -75,7 +77,12 @@ function renderMatrixOperation(matrices, data, result, animate, view) {
     }
     const step = data.etapas[index];
     if (!step) return;
-    if (transpose) {
+    if (generator) {
+      const cell = c.cells[step.linha][step.coluna];
+      const diagonal = data.tipo === 'identidade' && step.linha === step.coluna;
+      highlight(cell, diagonal ? 'resolution-factor' : 'resolution-active');
+      if (moving) animate(cell, [{opacity: .35}, {opacity: 1}], 300);
+    } else if (transpose) {
       const from = a.cells[step.linha_original][step.coluna_original];
       const to = c.cells[step.linha_transposta][step.coluna_transposta];
       highlight(from, 'resolution-pivot');
@@ -172,8 +179,10 @@ function renderDeterminant(matrices, data, updates, animate) {
 
 export function mountResolution(response) {
   const data = response.visualizacao;
-  const names = {somar: 'Adição', subtrair: 'Subtração', multiplicar: 'Multiplicação', transpor: 'Transposição'};
-  const formulas = {somar: 'A + B = C', subtrair: 'A − B = C', multiplicar: 'A × B = C', transpor: 'A[i][j] → Aᵀ[j][i]'};
+  const names = {somar: 'Adição', subtrair: 'Subtração', multiplicar: 'Multiplicação', transpor: 'Transposição',
+    identidade: 'Matriz identidade', nula: 'Matriz nula'};
+  const formulas = {somar: 'A + B = C', subtrair: 'A − B = C', multiplicar: 'A × B = C', transpor: 'A[i][j] → Aᵀ[j][i]',
+    identidade: '1 na diagonal principal, 0 fora dela', nula: '0 em todas as posições'};
   const determinant = data?.tipo === 'determinante';
   const title = determinant ? determinantMethods[data.metodo] : names[data?.tipo];
   if (!title || data.versao !== 1 || !Array.isArray(data.etapas) || !data.etapas.length) return () => {};

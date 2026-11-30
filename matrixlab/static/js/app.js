@@ -1,8 +1,7 @@
 import {renderIcons} from './icons.js';
 import {initializeMatrixEditor} from './matrix-editor.js';
-import {renderGraph} from './graph-view.js';
 
-const pages = {matrices: 'Matrizes', graphs: 'Grafos', guide: 'Guia'};
+const pages = {matrices: 'Matrizes', guide: 'Guia'};
 
 function navigate(focus = true) {
   const requested = location.hash.slice(1);
@@ -39,28 +38,12 @@ async function checkHealth() {
   }
 }
 
-async function loadGraph() {
-  const error = document.getElementById('graph-error');
-  const canvas = document.getElementById('graph-canvas');
-  error.hidden = true;
-  canvas.setAttribute('aria-busy', 'true');
-  canvas.textContent = 'Carregando exemplo…';
-  try { renderGraph(await fetchJSON('/api/graph/example')); }
-  catch {
-    error.hidden = false;
-    canvas.textContent = 'Exemplo indisponível. Tente novamente.';
-    canvas.setAttribute('aria-busy', 'false');
-  }
-}
-
 renderIcons();
 initializeMatrixEditor();
 navigate(false);
 checkHealth();
-loadGraph();
 window.addEventListener('hashchange', () => navigate());
 document.querySelector('.skip-link').addEventListener('click', event => {
   event.preventDefault();
   document.getElementById('main').focus();
 });
-document.getElementById('retry-graph').addEventListener('click', () => { loadGraph(); checkHealth(); });

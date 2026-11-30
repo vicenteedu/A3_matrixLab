@@ -73,43 +73,18 @@ input:focus { border-color: var(--accent); background: #292638; box-shadow: 0 0 
 .text-link:hover { color: #e1dcff; }
 .text-link > span { display: inline-block; margin-left: 7px; transition: transform .18s; }
 .text-link:hover > span { transform: translate(2px, -2px); }
-.phase-hint { display: flex; align-items: baseline; justify-content: center; gap: 9px; color: #a8a6b8; font-size: 11px; margin-top: 29px; text-align: center; }
-.small-dot { width: 5px; height: 5px; background: #aaa0d9; border-radius: 50%; flex-shrink: 0; }
+
 .footer { width: min(1100px, calc(100% - 80px)); margin: 0 auto; padding: 22px 0; border-top: 1px solid var(--border); display: flex; justify-content: space-between; gap: 20px; color: #a6a5b4; font-size: 10px; }
 .footer-separator { color: #62616e; margin: 0 9px; }
 .server-status { display: inline-flex; align-items: center; gap: 7px; }
 .server-status i { width: 5px; height: 5px; border-radius: 50%; background: #aaa5bb; }
 .server-status.online i { background: #8ec3aa; }
 .server-status.offline i { background: #eda79b; }
-.graph-workspace { display: grid; grid-template-columns: 1.6fr 1fr; gap: 18px; }
-.graph-panel, .adjacency-panel { padding: 23px; }
+
 .panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 24px; }
 h2 { font-size: 15px; font-weight: 500; letter-spacing: -.2px; }
 .caption { font-size: 10px; color: #aba8bd; }
-.graph-canvas { display: grid; place-items: center; min-height: 260px; color: var(--muted); font-size: 12px; }
-.graph-canvas svg { width: 100%; max-height: 330px; overflow: visible; }
-.graph-edge { stroke: #5f5b73; stroke-width: 1.6; }
-.edge-weight-bg { fill: var(--panel); stroke: #484354; stroke-width: 1; }
-.edge-weight { fill: #c8c0e3; text-anchor: middle; font: 12px Consolas, monospace; }
-.graph-node { cursor: pointer; outline: none; }
-.graph-node circle { fill: #2c283c; stroke: #a59ad1; stroke-width: 1.6; transition: fill .18s, stroke .18s, stroke-width .18s; }
-.graph-node text { fill: #eee7ff; text-anchor: middle; font: 15px Consolas, monospace; pointer-events: none; }
-.graph-node:hover circle, .graph-node:focus-visible circle, .graph-node.selected circle { fill: #504467; stroke: #ded1ff; stroke-width: 3; }
-.node-detail { border-top: 1px solid var(--border); padding-top: 17px; margin-top: 20px; color: #b8b1cb; font-size: 11px; min-height: 50px; }
-.adjacency-wrap { overflow-x: auto; }
-.adjacency-wrap table { width: 100%; border-collapse: separate; border-spacing: 5px; text-align: center; font: 12px Consolas, monospace; }
-.adjacency-wrap th { color: #bbb3d0; font-weight: 400; padding: 7px 2px; }
-.adjacency-wrap td { border-radius: 6px; padding: 10px 6px; background: #24232d; color: #e2dcef; }
-.adjacency-wrap .diagonal { color: #aaa2bb; background: #201e28; }
-.adjacency-wrap .empty { color: #a5a0b1; background: transparent; }
-.helper { margin-top: 12px; color: var(--muted); font-size: 10px; }
-.reference { margin-top: 24px; padding-top: 21px; border-top: 1px solid var(--border); }
-.reference > .caption { font-size: 8px; letter-spacing: 1.5px; }
-.reference-route { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 12px 0; }
-.reference-route strong { color: #d9d0ef; font: 13px Consolas, monospace; }
-.distance { color: #c9bbf6; font-size: 28px; }
-.distance small { font-size: 10px; color: var(--muted); }
-.reference p { color: var(--muted); font-size: 10px; line-height: 1.8; }
+
 .error-banner { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin-bottom: 20px; padding: 17px 20px; border: 1px solid #83505d; border-radius: 10px; background: #302027; color: #f2c8d2; font-size: 12px; }
 .guide-panel { padding: 0 28px; }
 details { border-bottom: 1px solid var(--border); }
@@ -119,7 +94,6 @@ summary::-webkit-details-marker { display: none; }
 summary::after { content: '+'; margin-left: auto; color: #b0a4cf; font-size: 20px; font-weight: 300; }
 details[open] summary::after { content: '−'; }
 summary:hover { color: #c8bdf4; }
-.topic-number { color: #a7a0ba; font: 10px Consolas, monospace; }
 .topic-content { padding: 0 35px 25px; color: #b8b5c7; font-size: 13px; line-height: 1.9; animation: appear .25s ease-out; }
 .topic-content p + p { margin-top: 12px; }
 .topic-content strong { color: #e2ddeb; font-weight: 500; }
@@ -136,9 +110,6 @@ summary:hover { color: #c8bdf4; }
 @media (max-width: 850px) {
   .header, .footer { width: calc(100% - 48px); }
   main { width: calc(100% - 48px); padding-top: 40px; }
-  .graph-workspace { grid-template-columns: 1.25fr 1fr; gap: 14px; }
-  .graph-panel, .adjacency-panel { padding: 19px; }
-  .reference-route { flex-wrap: wrap; }
 }
 @media (max-width: 620px) {
   .header { min-height: auto; flex-direction: column; align-items: flex-start; gap: 21px; padding: 24px 0 21px; }
@@ -159,11 +130,9 @@ summary:hover { color: #c8bdf4; }
   .below-panel { align-items: flex-start; font-size: 10px; }
   .below-panel > p { max-width: 170px; }
   .text-link { font-size: 11px; }
-  .phase-hint { font-size: 10px; margin-top: 22px; }
+
   .footer { flex-direction: column; gap: 7px; font-size: 9px; }
-  .graph-workspace { grid-template-columns: 1fr; }
-  .reference-route { flex-wrap: nowrap; }
-  .graph-canvas { min-height: 220px; }
+
   .guide-panel { padding-inline: 18px; }
   summary { gap: 12px; font-size: 13px; padding: 23px 0; }
   .topic-content { padding: 0 0 23px; font-size: 12px; }
@@ -231,7 +200,6 @@ select { padding: 11px 38px 11px 13px; border: 1px solid #41424c; border-radius:
 }
 @media (max-width: 360px) { .binary .editor-toolbar { padding: 16px; } }
 
-
 /* Mathematical workspace — semantic tokens and responsive presentation. */
 :root {
   --bg: #0b1020; --panel: #131b2a; --border: #344258;
@@ -287,29 +255,13 @@ input:focus { background: #292741; }
 .result-panel[aria-busy="true"] { border-top-color: var(--muted); }
 .result-panel.has-error { border-color: var(--danger); }
 .feedback.error, .result-panel.has-error #result-message { color: var(--danger); }
-.graph-workspace { grid-template-columns: minmax(0, 1.7fr) minmax(300px, 1fr); gap: 20px; }
-.graph-panel, .adjacency-panel { padding: 24px; }
-.graph-canvas { min-height: 340px; background: #101827; border-radius: 10px; }
-.graph-canvas svg { max-height: 420px; }
-.graph-edge { stroke: #8795ad; stroke-width: 2; }
-.edge-weight-bg { fill: #131b2a; stroke: #64748b; }
-.edge-weight { fill: var(--text); font-size: 14px; }
-.graph-node circle { fill: #282641; stroke: var(--accent); stroke-width: 2; }
-.graph-node:hover circle, .graph-node.selected circle { fill: #49416b; stroke: #e3ddff; }
-.graph-node:focus-visible circle { stroke: var(--success); stroke-width: 4; }
-.node-detail, .helper, .reference p, .phase-hint { font-size: 13px; }
-.adjacency-wrap table { font-size: 15px; font-variant-numeric: tabular-nums; }
-.adjacency-wrap td { background: var(--surface); color: var(--text); }
-.reference { border-top-color: var(--border); }
-.reference > .caption { font-size: 11px; }
-.reference-route strong { color: var(--success); font-size: 15px; }
-.distance { color: var(--success); font-variant-numeric: tabular-nums; }
-.distance small, .footer { font-size: 12px; }
-.topic-content { font-size: 15px; }
+
+.footer { font-size: 12px; }
+.topic-content { max-width: 74ch; padding-inline: 0; font-size: 15px; }
 summary { font-size: 16px; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 @media (max-width: 900px) {
- .matrix-editors.binary, .graph-workspace { grid-template-columns: minmax(0, 1fr); }
+ .matrix-editors.binary { grid-template-columns: minmax(0, 1fr); }
  .operation-toolbar { gap: 18px; }
  .operation-toolbar p { padding-top: 0; }
 }
@@ -329,9 +281,8 @@ summary { font-size: 16px; }
  .below-panel { flex-wrap: wrap; }
  .below-panel > p { max-width: none; }
  .calculate-bar { padding: 12px 16px; }
- .graph-panel, .adjacency-panel, .result-panel { padding: 18px; }
- .graph-canvas { min-height: 230px; }
- .reference-route { flex-wrap: wrap; }
+ .result-panel { padding: 18px; }
+
  .footer { gap: 10px; }
 }
 @media (prefers-reduced-motion: reduce) {

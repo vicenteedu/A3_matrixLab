@@ -88,7 +88,7 @@ No macOS/Linux, substituam o executável por `.venv/bin/python`.
 
 - `tests/test_matrizes.py`: dez casos de aceitação com valores esperados. Cada caso fica **skipped** enquanto a função correspondente lança `NotImplementedError`. Quando vocês a implementam, o teste passa a conferir a resposta. Acrescentem outros casos ao desenvolver.
 - `tests/test_matrix_api.py`: testa a infraestrutura e simula retornos para verificar transporte e apresentação do contrato. Esses testes não provam que os algoritmos de vocês estão corretos.
-- `tests/test_app.py`: mantém os nove testes da base e do grafo de exemplo.
+- `tests/test_app.py`: verifica a aplicação, seus arquivos estáticos e as rotas.
 
 Os casos de identidade e matriz nula ficam pulados até que essas funções sejam implementadas. Os testes de transposta e determinante também verificam as etapas enviadas pelo backend.
 
@@ -125,4 +125,4 @@ Isso chama `somar([[2, 3]], [[4, 5]])`. O mesmo fluxo vale para todas as operaç
 
 Os rascunhos A e B ficam no navegador, na chave `matrixlab.matrices.v2` do `localStorage`. O rascunho antigo `matrixlab.matrix.v1` é carregado como A quando ainda não existe o novo formato. Ao calcular, uma cópia dos dados necessários é enviada ao Python. O servidor não salva os números em disco nem em banco de dados.
 
-Modificar os dados ou a operação limpa o resultado anterior e cancela uma resposta ainda pendente, para não mostrar uma resolução de valores antigos. O módulo de grafos continua como exemplo: esta entrega prepara somente as operações matriciais.
+Modificar os dados ou a operação limpa o resultado anterior e cancela uma resposta ainda pendente, para não mostrar uma resolução de valores antigos.
